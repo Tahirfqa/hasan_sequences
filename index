@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sequences: Lusail Stadium</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --qatar-maroon: #8a1538;
+            --lusail-gold: #d4af37;
+            --lusail-sand: #f9f1d8;
+            --dark-bg: #1a0f12;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 2px 2px, var(--lusail-gold) 1px, transparent 0);
+            background-size: 40px 40px;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* --- MAIN CONTAINER --- */
+        .app-container {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        /* =========================================
+           MOBILE STYLES (Preserved)
+           ========================================= */
+        .app-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            padding: 20px 20px 90px 20px;
+            overflow-y: auto;
+        }
+
+        .page.active { display: flex; }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h1 { font-size: 2.5rem; line-height: 1.1; }
+        h2 { font-size: 1.5rem; color: var(--qatar-maroon); border-bottom: 3px solid var(--lusail-gold); display: inline-block; margin-bottom: 15px; }
+        p { font-size: 1rem; line-height: 1.6; color: #444; }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--qatar-maroon);
+        }
+
+        .img-box {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eee;
+            margin-bottom: 15px;
+        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* =========================================
+           DESKTOP STYLES (Preserved from last version)
+           ========================================= */
+        @media (min-width: 768px) {
+            .app-container {
+                width: 1100px; 
+                height: 720px; 
+                border-radius: 25px;
+            }
+
+            .page {
+                padding: 0 80px;
+                overflow: hidden;
+                height: 100%;
+                justify-content: center;
+            }
+
+            .content-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 70px; 
+                align-items: center;
+                width: 100%;
+                height: 100%;
+            }
+
+            .text-col, .visual-col {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                height: 100%;
+            }
+
+            .text-col { 
+                order: 1; 
+                padding-bottom: 60px; 
+                justify-content: center;
+            }
+            .visual-col { order: 2; }
+
+            h1 { font-size: 4rem; margin-bottom: 20px; }
+            h2 { font-size: 2.4rem; margin-bottom: 25px; border-width: 4px; }
+            p { font-size: 1.1rem; line-height: 1.8; }
+            
+            .card { 
+                padding: 30px; 
+                margin-bottom: 20px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            }
+
+            .img-box { 
+                height: 400px; 
+                width: 100%;
+                margin-bottom: 0; 
+                box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            }
+            
+            .nav-btn { 
+                transition: transform 0.2s ease; 
+                padding: 0 35px;
+                font-size: 1.1rem;
+                height: 50px;
+            }
+            .nav-btn:hover { transform: translateY(-2px); }
+            
+            .formula-box {
+                font-size: 1.5rem !important;
+                padding: 25px !important;
+            }
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navigation {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px; 
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: var(--qatar-maroon);
+            color: white;
+            border: none;
+            height: 40px;
+            padding: 0 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .nav-btn:disabled { background: #eee; color: #aaa; cursor: default; transform: none; }
+
+        /* --- COMPONENT STYLES --- */
+        
+        /* Page 1 Cover */
+        .page-1 {
+            background: linear-gradient(rgba(138, 21, 56, 0.9), rgba(26, 15, 18, 0.9)), 
+                        url('https://images.unsplash.com/photo-1522778119026-d647f0565c6a?auto=format&fit=crop&w=800&q=80') center/cover;
+            color: white;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+        }
+        .page-1 h1 { color: var(--lusail-gold); text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+        
+        /* === FIXED: Readability Styles for Page 1 Text === */
+        .cover-text {
+            font-size: 1.4rem;
+            margin: 20px 0;
+            max-width: 600px;
+            /* Add dark backing and shadow for readability */
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white !important;
+        }
+        
+        /* Formula Box */
+        .formula-box {
+            background: var(--lusail-sand);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-family: monospace;
+            font-weight: bold;
+            color: var(--qatar-maroon);
+            font-size: 1.2rem;
+            border: 2px dashed var(--qatar-maroon);
+            margin-top: 15px;
+        }
+
+        /* Dots */
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 8px; height: 8px; background: #ddd; border-radius: 50%; }
+        .dot.active { background: var(--qatar-maroon); width: 24px; border-radius: 4px; transition: 0.3s; }
+
+        /* Chart Bars */
+        .chart-bar {
+            background: var(--qatar-maroon);
+            color: white;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { color: var(--qatar-maroon); font-weight: 700; }
+        
+        /* Visual Circles */
+        .circle-group { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .circle {
+            width: 60px; height: 60px; 
+            background: var(--qatar-maroon); color: white; 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- PAGE 1: COVER -->
+        <div class="page page-1 active">
+            <div style="font-size: 5rem; margin-bottom: 20px;">🏟️</div>
+            <h1>Rows &<br>Goals</h1>
+            <!-- Added 'cover-text' class for background fix -->
+            <p class="cover-text">The hidden math sequences behind the architecture of Lusail Stadium.</p>
+            <button class="nav-btn" onclick="changePage(1)" style="background: var(--lusail-gold); color: #000; font-size: 1.1rem; padding: 0 40px; height: 55px;">
+                Start Lesson
+            </button>
+        </div>
+
+        <!-- PAGE 2: DEFINITION -->
+        <div class="page page-2">
+            <div class="content-wrapper">
+                <div class="text-col">
+                    <h2>The Concept</h2>
+                    <div class="card">
+                        <p>Stadium seating follows an <strong>Arithmetic Sequence</strong>.</p>
+                        <p style="margin-top: 15px;">We add a fixed number of seats to every new row to create a perfect viewing curve.</p>
+                    </div>
+                    <div class="formula-box">aₙ = a₁ + (n-1)d</div>
+                </div>
+                <div class="visual-col">
+                    <div class="card" style="text-align: center; border: none; background: #fbfbfb;">
+                        <h3 style="color: #555; margin-bottom: 15px;">Example Pattern (+5)</h3>
+                        <div class="circle-group">
+                            <div class="circle">5</div>
+                            <div class="circle">10</div>
+                            <div class="circle">15</div>
+                        </div>
+                        <p style="margin-top: 20px; font-size: 1rem;">Common Difference (d) = 5</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: VISUAL -->
+        <div class="page page-3">
+            <div class="content-wrapper">
+                <div class="visual-col">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1552667466-07770ae110d0?auto=format&fit=crop&w=1000&q=80" alt="Stadium Rows">
+                    </div>
+                </div>
+                <div class="text-col">
+                    <h2>The Challenge</h2>
+                    <div class="card" style="margin-bottom: 25px; border-left-color: var(--lusail-gold);">
+                        <h3>Problem</h3>
+                        <p style="margin-top: 10px;">If all rows were the same width, people in the back couldn't see over the people in front!</p>
+                    </div>
+                    <div class="card">
+                        <h3>Solution</h3>
+                        <p style="margin-top: 10px;">Rows get wider as they go up. We add <strong>4 seats</strong> per row.</p>
+                        <div style="margin-top: 15px; font-weight: bold; color: var(--qatar-maroon); font-size: 1.1rem;">
+                            40 → 44 → 48 → 52...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: DATA -->
+        <div class="page page-4">
+            <div class="content-wrapper">
+                <div class="text-col">
+                    <h2>The Blueprint</h2>
+                    <div class="card">
+                        <table>
+                            <tr><th>Row</th><th>Math</th><th>Seats</th></tr>
+                            <tr><td>1</td><td>Start</td><td><strong>40</strong></td></tr>
+                            <tr><td>2</td><td>40 + 4</td><td><strong>44</strong></td></tr>
+                            <tr><td>3</td><td>44 + 4</td><td><strong>48</strong></td></tr>
+                            <tr><td>10</td><td>40 + (9×4)</td><td><strong>76</strong></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="visual-col">
+                    <div style="background: #f9f9f9; padding: 30px; border-radius: 15px; text-align: center; width: 100%;">
+                        <div class="chart-bar" style="width: 60%"><span>Row 1</span> <span>40</span></div>
+                        <div class="chart-bar" style="width: 70%"><span>Row 2</span> <span>44</span></div>
+                        <div class="chart-bar" style="width: 80%"><span>Row 3</span> <span>48</span></div>
+                        <div class="chart-bar" style="width: 90%"><span>Row 4</span> <span>52</span></div>
+                        <div style="margin-top: 20px; color: green; font-weight: bold; font-size: 1rem;">⚽ PITCH VIEW ⚽</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: CALCULATION -->
+        <div class="page page-5">
+            <div class="content-wrapper">
+                <div class="text-col">
+                    <h2>Engineer's Task</h2>
+                    <div class="card">
+                        <h3>Problem:</h3>
+                        <p style="margin-top: 10px;">Calculate seats in <strong>Row 15</strong> for material ordering.</p>
+                        <div style="background: #eee; padding: 15px; margin-top: 15px; border-radius: 8px; font-family: monospace; font-size: 1.1rem;">
+                            n = 15<br>a₁ = 40<br>d = 4
+                        </div>
+                    </div>
+                </div>
+                <div class="visual-col">
+                    <div class="card" style="background: var(--qatar-maroon); color: white; border: none; text-align: center; padding: 40px;">
+                        <h3>Solution</h3>
+                        <div style="font-size: 1.4rem; margin: 25px 0;">
+                            a₁₅ = 40 + (15-1)4<br>
+                            a₁₅ = 40 + 56
+                        </div>
+                        <div style="background: white; color: var(--qatar-maroon); padding: 20px; border-radius: 10px; font-size: 2.2rem; font-weight: bold;">
+                            96 Seats
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 6: CONCLUSION -->
+        <div class="page page-6">
+            <div class="content-wrapper">
+                <div class="visual-col">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=800&q=80" alt="Crowd">
+                    </div>
+                </div>
+                <div class="text-col">
+                    <h2>Final Score 🏆</h2>
+                    <div class="card" style="background: var(--lusail-gold); color: #222; border: none; text-align: center; margin-bottom: 25px;">
+                        <p style="font-weight: 600; font-size: 1.2rem;">"Math built the stadium that hosted the world."</p>
+                    </div>
+                    <div style="display: flex; gap: 20px;">
+                        <div class="card" style="flex:1; text-align: center; padding: 20px;">
+                            <div style="font-size: 2rem;">👁️</div>
+                            <small>Perfect View</small>
+                        </div>
+                        <div class="card" style="flex:1; text-align: center; padding: 20px;">
+                            <div style="font-size: 2rem;">💰</div>
+                            <small>Smart Cost</small>
+                        </div>
+                    </div>
+                    <button onclick="showPage(1)" class="nav-btn" style="background: white; border: 2px solid var(--qatar-maroon); color: var(--qatar-maroon); width: 100%; margin-top: 25px; justify-content: center; height: 50px;">
+                        Restart ↺
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">←</button>
+            <div class="dots" id="dotsContainer"></div>
+            <button class="nav-btn" id="nextBtn" onclick="changePage(1)">→</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 6;
+        
+        // Init Dots
+        const dotsContainer = document.getElementById('dotsContainer');
+        for(let i=0; i<totalPages; i++) {
+            let d = document.createElement('div');
+            d.className = 'dot';
+            dotsContainer.appendChild(d);
+        }
+
+        function showPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.querySelector(`.page-${pageNum}`);
+            target.classList.add('active');
+            target.scrollTop = 0;
+
+            currentPage = pageNum;
+            document.getElementById('prevBtn').disabled = (pageNum === 1);
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if(pageNum === totalPages) {
+                nextBtn.innerHTML = 'Finish';
+                nextBtn.style.backgroundColor = '#28a745';
+            } else {
+                nextBtn.innerHTML = 'Next →';
+                nextBtn.style.backgroundColor = 'var(--qatar-maroon)';
+            }
+
+            document.querySelectorAll('.dot').forEach((d, i) => {
+                d.className = `dot ${i+1 === pageNum ? 'active' : ''}`;
+            });
+        }
+
+        function changePage(dir) {
+            const dest = currentPage + dir;
+            if(dest >= 1 && dest <= totalPages) showPage(dest);
+        }
+
+        showPage(1);
+        document.addEventListener('keydown', e => {
+            if(e.key === 'ArrowRight') changePage(1);
+            if(e.key === 'ArrowLeft') changePage(-1);
+        });
+    </script>
+</body>
+</html>
